@@ -14,6 +14,12 @@ def ao_abrir(ws):
 
     ws.send(json.dumps(json_subscribe))
 
+def vender():
+    pass
+
+def comprar():
+    pass
+
 
 def ao_receber(ws, mensagem):
     data = json.loads(mensagem)
@@ -34,6 +40,13 @@ def ao_receber(ws, mensagem):
         print(f"Quantidade: {quantidade}")
         print("-" * 40)
 
+        if preco > 9000:
+            vender()
+        elif preco < 8100:
+            comprar()
+        else:
+            print("Aguardar...")
+
 
 def erro(ws, erro):
     print("Erro:", erro)
@@ -41,6 +54,7 @@ def erro(ws, erro):
 
 def ao_fechar(ws, close_status_code, close_msg):
     print("Fechou conexão")
+
 
 
 if __name__ == "__main__":
