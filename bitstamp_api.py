@@ -1,50 +1,39 @@
 # bitstamp_api.py
-
 import requests
 
-# =============================
-# ⚠️ COLOQUE SUAS CHAVES AQUI
-# =============================
+# INSERT YOUR API KEYS HERE
 
-API_KEY = "SUA_API_KEY"
-API_SECRET = "SEU_API_SECRET"
+API_KEY = "YOUR_API_KEY"
+API_SECRET = "YOUR_API_SECRET"
 
 BASE_URL = "https://www.bitstamp.net/api/v2"
 
 
-# =============================
-# CLIENTE
-# =============================
-
-def cliente():
-    print("Cliente Bitstamp iniciado")
+# CLIENT
 
 
-# =============================
-# COMPRAR BTC
-# =============================
+def client():
+    print("Bitstamp client initialized")
 
-def comprar(preco):
 
-    print("🟢 ORDEM DE COMPRA EXECUTADA")
-    print(f"Preço atual: {preco}")
+# BUY BTC
 
-    # ⚠️ SIMULAÇÃO
-    # aqui seria a chamada real da API
 
-    # exemplo REAL seria algo assim:
-    #
+def buy(price):
+
+    print("🟢 BUY ORDER EXECUTED")
+    print(f"Current price: {price}")
+
+    # SIMULATION
+    # Here would be the real API call
     # endpoint = f"{BASE_URL}/buy/market/btcusd/"
     # requests.post(endpoint, data={})
 
 
-# =============================
-# VENDER BTC
-# =============================
+# SELL BTC
 
-def vender(preco):
 
-    print("🔴 ORDEM DE VENDA EXECUTADA")
-    print(f"Preço atual: {preco}")
+def sell(price):
 
-    # ⚠️ SIMULAÇÃO
+    print("🔴 SELL ORDER EXECUTED")
+    print(f"Current price: {price}")

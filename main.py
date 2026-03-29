@@ -2,17 +2,16 @@ import websocket
 import json
 from datetime import datetime
 
-from bitstamp_api import comprar, vender, cliente
+from bitstamp_api import buy, sell, client
 
 
-# =============================
-# QUANDO CONECTA
-# =============================
+# WHEN CONNECTED
 
-def ao_abrir(ws):
-    print("✅ Conectado ao WebSocket Bitstamp")
 
-    cliente()
+def on_open(ws):
+    print("✅ Connected to Bitstamp WebSocket")
+
+    client()
 
     subscribe = {
         "event": "bts:subscribe",
@@ -24,15 +23,14 @@ def ao_abrir(ws):
     ws.send(json.dumps(subscribe))
 
 
-# =============================
-# RECEBE TRADE
-# =============================
+# RECEIVE TRADE DATA
 
-def ao_receber(ws, mensagem):
 
-    data = json.loads(mensagem)
+def on_message(ws, message):
 
-    # ignora mensagens que não são trades
+    data = json.loads(message)
+
+    # Ignore messages that are not trades
     if "data" not in data:
         return
 
@@ -41,59 +39,57 @@ def ao_receber(ws, mensagem):
     if "microtimestamp" not in trade:
         return
 
-    preco = float(trade["price_str"])
-    quantidade = float(trade["amount_str"])
+    price = float(trade["price_str"])
+    amount = float(trade["amount_str"])
     timestamp = trade["microtimestamp"]
 
-    # converter timestamp
-    tempo = datetime.fromtimestamp(int(timestamp) / 1_000_000)
+    # Convert timestamp
+    trade_time = datetime.fromtimestamp(int(timestamp) / 1_000_000)
 
     print("===================================")
-    print("📊 NOVO TRADE BTC/USD")
-    print(f"Data: {tempo.date()}")
-    print(f"Hora: {tempo.time()}")
-    print(f"Preço: {preco}")
-    print(f"Quantidade: {quantidade}")
+    print("📊 NEW BTC/USD TRADE")
+    print(f"Date: {trade_time.date()}")
+    print(f"Time: {trade_time.time()}")
+    print(f"Price: {price}")
+    print(f"Amount: {amount}")
     print("===================================")
 
-    # =============================
-    # ESTRATÉGIA DO BOT
-    # =============================
 
-    if preco > 90000:
-        vender(preco)
+    # BOT STRATEGY
 
-    elif preco < 80000:
-        comprar(preco)
+
+    if price > 90000:
+        sell(price)
+
+    elif price < 80000:
+        buy(price)
 
     else:
-        print("⏳ Aguardando oportunidade...")
+        print("⏳ Waiting for opportunity...")
 
 
-# =============================
-# ERROS
-# =============================
-
-def erro(ws, erro):
-    print("❌ Erro:", erro)
+# ERRORS
 
 
-def ao_fechar(ws, close_status_code, close_msg):
-    print("🔌 Conexão fechada")
+def on_error(ws, error):
+    print("❌ Error:", error)
 
 
-# =============================
-# INICIAR BOT
-# =============================
+def on_close(ws, close_status_code, close_msg):
+    print("🔌 Connection closed")
+
+
+# START BOT
+
 
 if __name__ == "__main__":
 
     ws = websocket.WebSocketApp(
         "wss://ws.bitstamp.net",
-        on_open=ao_abrir,
-        on_message=ao_receber,
-        on_error=erro,
-        on_close=ao_fechar
+        on_open=on_open,
+        on_message=on_message,
+        on_error=on_error,
+        on_close=on_close
     )
 
     ws.run_forever()
