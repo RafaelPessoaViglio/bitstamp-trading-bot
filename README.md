@@ -63,7 +63,7 @@ Otherwise → Wait
 
 ```
 git clone https://github.com/RafaelPessoaViglio/bitstamp-trading-bot
-cd YOUR_REPOSITORY
+cd bitstamp-trading-bot
 ```
 
 ### 2. Create Virtual Environment (Recommended)
