@@ -62,7 +62,7 @@ Otherwise → Wait
 ### 1. Clone Repository
 
 ```
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/RafaelPessoaViglio/bitstamp-trading-bot
 cd YOUR_REPOSITORY
 ```
 
